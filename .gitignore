@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+# Originální osobní dokumenty (osvědčení atd.) patří na web jen vědomě, ne omylem do repozitáře:
+# odkomentujte, pokud je nechcete verzovat
+# *.pdf
+
+# Osobní podklady (osvědčení s rodným číslem, IČO, datová schránka): NIKDY na GitHub
+data/
+
+# jen v pocitaci, na GitHub nepatri
+docs/
+CLAUDE.md
+.claude/
