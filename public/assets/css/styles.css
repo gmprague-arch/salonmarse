@@ -787,3 +787,9 @@ svg text { text-rendering: geometricPrecision; }
   background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0)); }
 .float-card > * { position: relative; z-index: 1; }
 .float-card .ic { background: rgba(243,226,222,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+
+/* hlavicka: kolem loga zustava vzduch i pri rolovani */
+.header-inner { height: 100px; }
+.header.scrolled .header-inner { height: 92px; }
+.brand-logo { width: 68px; height: 68px; }
+@media (max-width: 640px) { .header-inner { height: 84px; } .header.scrolled .header-inner { height: 80px; } .brand-logo { width: 56px; height: 56px; } }
