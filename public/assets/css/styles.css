@@ -142,9 +142,9 @@
       width: 68px; height: 68px; border-radius: 18px; flex: none;
       background: #fff; border: 1px solid var(--line); color: var(--plum-deep);
       display: grid; place-items: center; padding: 5px;
-      transition: transform .5s var(--ease);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
-    .brand:hover .brand-logo { transform: rotate(-6deg) scale(1.05); }
+    .brand:hover .brand-logo, .brand:focus-visible .brand-logo { transform: scale(1.08); box-shadow: 0 10px 20px -12px rgba(65,38,45,.5); }
     .brand-logo svg { width: 100%; height: 100%; }
     .brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.45rem; line-height: 1; color: var(--plum-deep); }
     .brand-sub { display: block; margin-top: 5px; font-size: .72rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
@@ -759,3 +759,8 @@
 @media (max-width: 520px) { .brand-sub { letter-spacing: .2em; } }
 @media (max-width: 959px) { .hero h1 .kicker-name { display: block; font-size: 1.7em; margin-bottom: 2px; } .hero h1 .h1-kicker { letter-spacing: .08em; } }
 @media (max-width: 959px) { .kicker-sep { display: none; } }
+
+/* logo o něco menší; při najetí jen jemně vystoupí */
+.brand-logo { width: 62px; height: 62px; border-radius: 17px; }
+@media (max-width: 640px) { .brand-logo { width: 52px; height: 52px; border-radius: 15px; } }
+@media (prefers-reduced-motion: reduce) { .brand-logo { transition: none; } }

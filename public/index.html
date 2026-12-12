@@ -195,7 +195,7 @@
 
           <div class="hero-visual reveal zoom d2">
             <div class="arch" id="heroArch">
-              <img id="heroPhoto" src="assets/img/marcela.webp?v=3" width="395" height="519" fetchpriority="high" alt="Marcela Seiplová – mobilní pedikérka, Salón MarSe">
+              <img id="heroPhoto" src="assets/img/marcela.webp?v=4" width="395" height="519" fetchpriority="high" alt="Marcela Seiplová – mobilní pedikérka, Salón MarSe">
               <div class="arch-fallback"><svg viewBox="0 0 200 200"><use href="#logo-square"/></svg></div>
             </div>
             <div class="arch-outline"></div>
@@ -217,6 +217,9 @@
               <defs>
                 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9F4"/><stop offset="1" stop-color="#F6E7DF"/></linearGradient>
                 <radialGradient id="sunGlow"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".9"/><stop offset=".55" stop-color="#FFD9A0" stop-opacity=".35"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+                <linearGradient id="carGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#E9B9B9" stop-opacity=".28"/></linearGradient>
+                <linearGradient id="carShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <clipPath id="carBody"><path d="M14 48 L26 18 C31 8,43 3,62 3 L142 3 C160 3,174 11,184 24 L212 31 C223 34,228 41,228 50 L228 59 C228 63,224 66,218 66 L14 66 C8 66,4 62,4 56 C4 51,8 48,14 48 Z"/></clipPath>
                 <radialGradient id="glow"><stop offset="0" stop-color="#FFE6B8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE6B8" stop-opacity="0"/></radialGradient>
               </defs>
               <rect width="900" height="220" fill="url(#sky)"/>
@@ -248,7 +251,7 @@
               </g>
 
               <!-- dům -->
-              <g transform="translate(662,50)">
+              <g transform="translate(649,30) scale(1.15)">
                 <rect x="122" y="16" width="14" height="32" rx="2" fill="#E8D9CD" stroke="#41262D" stroke-width="1.6"/>
                 <path d="M16 62 L85 14 L154 62 Z" fill="#D9A9A3" opacity=".55"/>
                 <path d="M8 64 L85 10 L162 64" fill="none" stroke="#41262D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -274,8 +277,13 @@
                 <line class="speed-line" x1="-50" y1="30" x2="-10" y2="30" stroke="#B08A55" stroke-width="2.4" stroke-linecap="round"/>
                 <line class="speed-line" x1="-64" y1="46" x2="-14" y2="46" stroke="#B9787A" stroke-width="2.4" stroke-linecap="round"/>
                 <path d="M14 48 L26 18 C31 8,43 3,62 3 L142 3 C160 3,174 11,184 24 L212 31 C223 34,228 41,228 50 L228 59 C228 63,224 66,218 66 L14 66 C8 66,4 62,4 56 C4 51,8 48,14 48 Z" fill="#5E3A43" stroke="#41262D" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M14 48 L26 18 C31 8,43 3,62 3 L142 3 C160 3,174 11,184 24 L212 31 C223 34,228 41,228 50 L228 59 C228 63,224 66,218 66 L14 66 C8 66,4 62,4 56 C4 51,8 48,14 48 Z" fill="url(#carGloss)"/>
+                <g clip-path="url(#carBody)"><path d="M0 0 L34 0 L12 70 L-22 70 Z" fill="url(#carShine)"><animateTransform attributeName="transform" type="translate" values="-10 0; 270 0; 270 0" keyTimes="0; .3; 1" dur="5s" repeatCount="indefinite"/></path></g>
+                <path d="M38 14 C43 8,52 6,64 6 L140 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+                <path d="M10 53 L30 52 M62 56 L166 56 M196 35 L214 39" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
                 <path d="M44 9 L98 9 L98 25 L34 25 Z" fill="#FFFDFB" stroke="#41262D" stroke-width="1.5" stroke-linejoin="round"/>
                 <path d="M106 9 L145 9 C156 9,165 14,172 25 L106 25 Z" fill="#FFFDFB" stroke="#41262D" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M52 24 L63 10 M62 24 L69 15 M148 23 L157 12" stroke="#B9CBD6" stroke-width="3" stroke-linecap="round" opacity=".75"/>
                 <circle cx="126" cy="16.5" r="4.8" fill="#41262D"/><path d="M119 25 C120 20.5,132 20.5,133 25" fill="#41262D"/>
                 <g transform="translate(57,26)" color="#fff">
                   <use href="#feet" x="0" y="0" width="22" height="22"/>
