@@ -15,7 +15,7 @@
     const SERVICE_MIN = 60;          // přístrojová pedikúra 50–60 min
     const SERVICE_MIN_LONG = 75;     // kompletní péče s lakováním
     const MIN_LEAD_HOURS = 2;        // nejblíže za 2 hodiny od teď
-    const SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];   // Po–Pá 8–20
+    const SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];   // Po–Pá 8–20, poslední začátek v 19:00
     const DAYS = ['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
