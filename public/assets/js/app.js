@@ -15,7 +15,7 @@
     const SERVICE_MIN = 60;          // přístrojová pedikúra 50–60 min
     const SERVICE_MIN_LONG = 75;     // kompletní péče s lakováním
     const MIN_LEAD_HOURS = 2;        // nejblíže za 2 hodiny od teď
-    const SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+    const SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];   // Po–Pá 8–18, poslední začátek v 17:00
     const DAYS = ['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -246,6 +246,7 @@
     let days = {};   // { 'YYYY-MM-DD': { closed: bool, timed: [{ s: Date, e: Date }] } }
     let calendarLoaded = false;   // dokud kalendář nenačteme, neslibujeme volné časy
     let nearest = null;
+    let dateChosen = false;
     const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
     // Co potřebuje právě vybraná objednávka (délka, rezerva na cestu, počet osob)
@@ -262,7 +263,8 @@
 
     function freeSlots(date) {
       if (!calendarLoaded) return [];
-      const d = days[iso(date)] || { closed: false, timed: [] };
+      if (date.getDay() === 0 || date.getDay() === 6) return [];   // víkend jen po domluvě
+      const d= days[iso(date)] || { closed: false, timed: [] };
       const need = bookingNeeds();
       // 3 a více osob se domlouvá telefonicky; zavřeno = celodenní událost; max. klientů za den
       if (d.closed || need.persons > 2 || d.timed.length + need.persons > MAX_CLIENTS_PER_DAY) return [];
@@ -278,7 +280,7 @@
 
     function fillDates() {
       const sel = $('fDate');
-      const prev = sel.value;
+      const prev = dateChosen ? sel.value : '';   // dokud den nevybere člověk, předvybere se nejbližší volný
       sel.innerHTML = '';
       nearest = null;
       const base = new Date(); base.setHours(12, 0, 0, 0);
@@ -295,7 +297,7 @@
       }
       if (!calendarLoaded) nearest = null;   // bez kalendáře nepředvybíráme žádný den
       const c = document.createElement('option');
-      c.value = 'custom'; c.dataset.label = 'dle domluvy'; c.textContent = 'Jiný termín — domluvíme se';
+      c.value = 'custom'; c.dataset.label = 'dle domluvy'; c.textContent = 'Jiný termín nebo víkend — domluvíme se';
       sel.appendChild(c);
       sel.value = [...sel.options].some(o => o.value === prev) ? prev : (nearest ? nearest.iso : 'custom');
       fillTimes();
@@ -313,7 +315,7 @@
       updateMessage();
     }
 
-    $('fDate').addEventListener('change', fillTimes);
+    $('fDate').addEventListener('change', () => { dateChosen = true; fillTimes(); });
     // Změna služby / počtu osob / obce mění délku a rezervu → přepočítat nabídku termínů
     ['fService', 'fPersons'].forEach(id => $(id).addEventListener('change', () => { if (calendarLoaded) fillDates(); }));
 
