@@ -807,3 +807,24 @@ svg text { text-rendering: geometricPrecision; }
 @keyframes floatSoft { 0%, 100% { transform: translate3d(0,0,0) rotate(0); } 50% { transform: translate3d(0,-10px,0) rotate(1.2deg); } }
 @media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
 .float-card, .float-card span { color: #3A2228; }
+
+/* ---------- Telefon, SMS, WhatsApp a rezervace ---------- */
+.hero-cta { max-width: 520px; }
+.hero-cta .btn { flex: 1 1 0; padding-left: 12px; padding-right: 12px; }
+.hero-cta .btn-main { flex: 1 0 100%; }
+@media (max-width: 959px) { .hero-cta { margin-left: auto; margin-right: auto; width: 100%; } }
+@media (max-width: 420px) {
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn { min-width: 0; gap: 5px; font-size: .92rem; padding-left: 6px; padding-right: 6px; }
+  .hero-cta .btn svg { width: 19px; height: 19px; }
+  .hero-cta .btn-wa { flex-grow: 1.3; }
+  .hero-cta .btn-main { font-size: 1.05rem; }
+}
+.contact-btns .c-form, .contact-btns .c-call { grid-column: 1 / -1; }
+.c-form { background: linear-gradient(150deg, var(--plum) 0%, var(--plum-deep) 100%); box-shadow: 0 20px 40px -24px rgba(65,38,45,.8); }
+.c-form b { white-space: normal; }
+.contact-btns .c-call, .contact-btns .c-sms { background: #fff; color: var(--plum-deep); border: 1.5px solid var(--gold); box-shadow: none; }
+.contact-btns .c-call .ic, .contact-btns .c-sms .ic { background: rgba(94,58,67,.1); }
+.dock { grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 6px; padding: 8px; }
+.dock .btn { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .82rem; }
+.dock .btn svg { width: 22px; height: 22px; }

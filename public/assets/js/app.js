@@ -15,7 +15,7 @@
     const SERVICE_MIN = 60;          // přístrojová pedikúra 50–60 min
     const SERVICE_MIN_LONG = 75;     // kompletní péče s lakováním
     const MIN_LEAD_HOURS = 2;        // nejblíže za 2 hodiny od teď
-    const SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];   // Po–Pá 8–20, poslední začátek v 19:00
+    const SLOTS = ['09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00'];   // Po–Pá 9:30–16:00, poslední začátek ve 13:00
     const DAYS = ['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -35,7 +35,6 @@
       { id:'uvalno', name:'Úvalno', km:7, major:true, info:'Za Brumovicemi', map:[20,15] },
       { id:'litultovice', name:'Litultovice', km:9, major:true, info:'', map:[26,83] },
       { id:'sosnova', name:'Sosnová', km:6, major:true, info:'U Velkých Heraltic', map:[20,49] },
-      { id:'velke-hostice', name:'Velké Hoštice', km:12, major:true, info:'Východně od Opavy', map:[91,52] },
       { id:'dolni-zivotice', name:'Dolní Životice', km:10, major:true, info:'', map:[41,90] },
       { id:'hlavnice', name:'Hlavnice', km:8, major:true, info:'', map:[38,75] },
       { id:'lichnov', name:'Lichnov', km:10, major:true, info:'Za Úblem', map:[11,25] },
@@ -50,7 +49,6 @@
       { id:'sadek', name:'Sádek', km:5, info:'U Velkých Heraltic' },
       { id:'kosetice', name:'Košetice', km:7, info:'U Velkých Heraltic' },
       { id:'stablovice', name:'Štáblovice', km:8, info:'Jižně od Stěbořic' },
-      { id:'uhlirov', name:'Uhlířov', km:8, info:'U Slavkova' },
       { id:'mladecko', name:'Mladecko', km:8, info:'U Litultovic' },
       { id:'jina', name:'Jiná obec (upřesním ve zprávě)', short:'Jiná obec', km:null, info:'Ráda za vámi po domluvě přijedu i jinam' }
     ];

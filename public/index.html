@@ -38,9 +38,9 @@
     "telephone": "+420734543120",
     "email": "marcela.seiplova@seznam.cz",
     "priceRange": "350 Kč – 790 Kč",
-    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00" },
+    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "16:00" },
     "address": { "@type": "PostalAddress", "streetAddress": "Loděnice 88", "addressLocality": "Holasovice", "addressRegion": "Moravskoslezský kraj", "postalCode": "747 74", "addressCountry": "CZ" },
-    "areaServed": ["Opava","Loděnice","Holasovice","Brumovice","Skrochovice","Úblo","Velké Heraltice","Stěbořice","Neplachovice","Slavkov","Otice","Branka u Opavy","Jakartovice","Úvalno","Litultovice","Sosnová","Velké Hoštice","Dolní Životice","Hlavnice","Lichnov","Štemplovec","Jezdkovice","Sádek","Košetice","Tábor","Kamenec","Štáblovice","Uhlířov","Mladecko","Březová","Chvalíkovice"],
+    "areaServed": ["Opava","Loděnice","Holasovice","Brumovice","Skrochovice","Úblo","Velké Heraltice","Stěbořice","Neplachovice","Slavkov","Otice","Branka u Opavy","Jakartovice","Úvalno","Litultovice","Sosnová","Dolní Životice","Hlavnice","Lichnov","Štemplovec","Jezdkovice","Sádek","Košetice","Tábor","Kamenec","Štáblovice","Mladecko","Březová","Chvalíkovice"],
     "url": "https://salonmarse.cz/",
     "image": "https://salonmarse.cz/assets/img/marcela.jpg",
     "logo": "https://salonmarse.cz/assets/img/marcela.jpg",
@@ -66,7 +66,7 @@
       { "@type": "Question", "name": "Jak dlouho ošetření trvá?", "acceptedAnswer": { "@type": "Answer", "text": "Přístrojová pedikúra trvá přibližně 50–60 minut, kompletní péče s lakováním nebo gel lakem asi 75 minut." } },
       { "@type": "Question", "name": "Je pedikúra vhodná pro diabetiky?", "acceptedAnswer": { "@type": "Answer", "text": "Ano. Suchá přístrojová pedikúra s odsáváním je šetrná a vhodná i pro diabetiky. Pracuji se sterilními nástroji a jednorázovými pomůckami." } },
       { "@type": "Question", "name": "Kolik stojí doprava?", "acceptedAnswer": { "@type": "Answer", "text": "V Loděnici a nejbližším okolí je doprava zdarma, do ostatních obcí účtuji 10 Kč za kilometr. Když se objednáte dva a více lidí na jedné adrese, je doprava vždy zdarma." } },
-      { "@type": "Question", "name": "Jak se objednám?", "acceptedAnswer": { "@type": "Answer", "text": "Nejjednodušeji napište SMS nebo WhatsApp na číslo 734 543 120 (na tomto čísle nelze telefonovat). Můžete také vyplnit rezervaci výše a zpráva se připraví sama." } }
+      { "@type": "Question", "name": "Jak se objednám?", "acceptedAnswer": { "@type": "Answer", "text": "Nejpohodlněji vyplňte rezervaci na webu, zpráva se připraví sama a odešlete ji přes WhatsApp nebo SMS. Můžete mi také na číslo 734 543 120 zavolat, poslat SMS nebo napsat na WhatsApp. Když právě ošetřuji a hovor nezvednu, ozvu se vám zpátky." } }
     ]
   }
   </script>
@@ -147,8 +147,8 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-plum btn-sm header-call" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji.">
-          <svg><use href="#i-sms"/></svg> Napsat SMS
+        <a class="btn btn-plum btn-sm header-call" href="#rezervace">
+          <svg><use href="#i-clock"/></svg> Rezervovat termín
         </a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Otevřít menu" aria-expanded="false"><span></span></button>
       </div>
@@ -184,8 +184,10 @@
               Žádné dojíždění, schody ani čekárny. Přijedu za vámi s&nbsp;profesionálním přístrojem s&nbsp;odsáváním a&nbsp;sterilními nástroji. Klidně, jemně a&nbsp;bez spěchu&nbsp;— pro ženy, muže i&nbsp;seniory.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-plum" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji."><svg><use href="#i-sms"/></svg>Napsat SMS</a>
-              <a class="btn btn-wa" href="https://wa.me/420734543120?text=Dobr%C3%BD%20den%2C%20pan%C3%AD%20Seiplov%C3%A1%2C%20r%C3%A1d%2Fa%20bych%20se%20objednal%2Fa%20na%20mobiln%C3%AD%20pedik%C3%BAru." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Napsat na WhatsApp</a>
+              <a class="btn btn-plum btn-main" href="#rezervace"><svg><use href="#i-clock"/></svg>Rezervovat termín</a>
+              <a class="btn btn-ghost" href="tel:+420734543120"><svg><use href="#i-phone"/></svg>Zavolat</a>
+              <a class="btn btn-ghost" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji."><svg><use href="#i-sms"/></svg>SMS</a>
+              <a class="btn btn-wa" href="https://wa.me/420734543120?text=Dobr%C3%BD%20den%2C%20pan%C3%AD%20Seiplov%C3%A1%2C%20r%C3%A1d%2Fa%20bych%20se%20objednal%2Fa%20na%20mobiln%C3%AD%20pedik%C3%BAru." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
             </div>
             <div class="trust">
               <span><svg><use href="#i-shield"/></svg>Certifikace MZČR</span>
@@ -296,7 +298,7 @@
               </g>
             </svg>
             <div class="journey-caption">
-              <span>Objednávky nejrychleji přes SMS nebo WhatsApp na čísle <b>734&nbsp;543&nbsp;120</b></span>
+              <span>Objednejte se přes formulář, nebo zavolejte či napište na <b>734&nbsp;543&nbsp;120</b></span>
             </div>
           </div>
         </div>
@@ -533,7 +535,7 @@
         <div class="section-head center reveal">
           <span class="eyebrow both is-centered">Rezervace</span>
           <h2 class="h2">Objednejte se <em>snadno</em></h2>
-          <p class="lead">Vyberte termín a službu, zpráva se připraví sama. Nebo mi stačí napsat SMS — ráda vše domluvím.</p>
+          <p class="lead">Vyberte termín a službu, zpráva se připraví sama. Nebo mi zavolejte či napište — ráda vše domluvím.</p>
         </div>
 
         <div class="booking reveal zoom">
@@ -541,8 +543,8 @@
             <h3>Rezervace termínu</h3>
             <p>Vyberte si preferovaný termín. Po odeslání zprávy vám ho co nejdříve potvrdím.</p>
             <div class="side-call">
-              <small>Raději SMS?</small>
-              <a href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji.">Napsat SMS</a>
+              <small>Raději zavolat?</small>
+              <a href="tel:+420734543120">734&nbsp;543&nbsp;120</a>
             </div>
           </aside>
 
@@ -571,7 +573,7 @@
             <div class="preview"><strong>Vaše zpráva</strong><span id="msgPreview"></span></div>
             <a class="btn btn-wa" id="waSend" href="https://wa.me/420734543120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Odeslat přes WhatsApp</a>
             <a class="btn btn-ghost" id="smsSend" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji."><svg><use href="#i-sms"/></svg>Odeslat přes SMS</a>
-            <p class="cal-link">Nemáte WhatsApp? Pošlete SMS na <b>734&nbsp;543&nbsp;120</b>. Na tomto čísle nelze telefonovat.</p>
+            <p class="cal-link">Raději se domluvíte po telefonu? Zavolejte na <a href="tel:+420734543120">734&nbsp;543&nbsp;120</a>.</p>
           </div>
         </div>
       </div>
@@ -591,7 +593,7 @@
           <details class="reveal"><summary>Jak dlouho ošetření trvá?<span class="plus">+</span></summary><p class="ans">Přístrojová pedikúra trvá přibližně 50–60 minut, kompletní péče s lakováním nebo gel lakem asi 75 minut.</p></details>
           <details class="reveal"><summary>Je pedikúra vhodná pro diabetiky?<span class="plus">+</span></summary><p class="ans">Ano. Suchá přístrojová pedikúra s odsáváním je šetrná a vhodná i pro diabetiky. Pracuji se sterilními nástroji a jednorázovými pomůckami.</p></details>
           <details class="reveal"><summary>Kolik stojí doprava?<span class="plus">+</span></summary><p class="ans">V Loděnici a nejbližším okolí je doprava zdarma, do ostatních obcí účtuji 10 Kč za kilometr. Když se objednáte dva a více lidí na jedné adrese, je doprava vždy zdarma.</p></details>
-          <details class="reveal"><summary>Jak se objednám?<span class="plus">+</span></summary><p class="ans">Nejjednodušeji napište SMS nebo WhatsApp na číslo 734 543 120 (na tomto čísle nelze telefonovat). Můžete také vyplnit rezervaci výše a zpráva se připraví sama.</p></details>
+          <details class="reveal"><summary>Jak se objednám?<span class="plus">+</span></summary><p class="ans">Nejpohodlněji vyplňte rezervaci na webu, zpráva se připraví sama a odešlete ji přes WhatsApp nebo SMS. Můžete mi také na číslo 734 543 120 zavolat, poslat SMS nebo napsat na WhatsApp. Když právě ošetřuji a hovor nezvednu, ozvu se vám zpátky.</p></details>
         </div>
       </div>
     </section>
@@ -605,17 +607,25 @@
           <span class="eyebrow both is-centered">Kontakt</span>
           <h2 class="h2">Těším se <em>na vás</em></h2>
           <div class="contact-btns">
-            <a class="c-btn c-call" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji.">
+            <a class="c-btn c-form" href="#rezervace">
+              <span class="ic"><svg><use href="#i-clock"/></svg></span>
+              <span><small>Nejpohodlnější</small><b>Rezervovat termín</b></span>
+            </a>
+            <a class="c-btn c-call" href="tel:+420734543120">
+              <span class="ic"><svg><use href="#i-phone"/></svg></span>
+              <span><small>Zavolat</small><b>734 543 120</b></span>
+            </a>
+            <a class="c-btn c-sms" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji.">
               <span class="ic"><svg><use href="#i-sms"/></svg></span>
-              <span><small>Napsat SMS</small><b>734 543 120</b></span>
+              <span><small>Napsat</small><b>SMS</b></span>
             </a>
             <a class="c-btn c-wa" href="https://wa.me/420734543120" target="_blank" rel="noopener">
               <span class="ic"><svg><use href="#i-wa"/></svg></span>
-              <span><small>WhatsApp</small><b>734 543 120</b></span>
+              <span><small>Napsat na</small><b>WhatsApp</b></span>
             </a>
           </div>
-          <p class="contact-note">Marcela Seiplová · odpovím co nejdříve · na čísle nelze telefonovat, jen SMS a WhatsApp</p>
-          <p class="contact-note">Pondělí až pátek 8:00–20:00 · víkend po domluvě</p>
+          <p class="contact-note">Marcela Seiplová · když právě ošetřuji, ozvu se vám zpátky</p>
+          <p class="contact-note">Pondělí až pátek 9:30–16:00 · víkend po domluvě</p>
           <p class="contact-note"><a href="mailto:marcela.seiplova@seznam.cz">marcela.seiplova@seznam.cz</a></p>
           <address class="contact-addr"><svg><use href="#i-home"/></svg>Loděnice 88, 747 74 Holasovice</address>
         </div>
@@ -626,14 +636,16 @@
   <footer class="footer">
     <div class="container">
       <p><strong>Salón MarSe</strong> · Mobilní pedikúra · Marcela Seiplová, IČO 30340811</p>
-      <p>Loděnice 88, 747 74 Holasovice · Opava a okolí · SMS a WhatsApp 734 543 120 · <a href="mailto:marcela.seiplova@seznam.cz">marcela.seiplova@seznam.cz</a></p>
+      <p>Loděnice 88, 747 74 Holasovice · Opava a okolí · Telefon, SMS a WhatsApp <a href="tel:+420734543120">734 543 120</a> · <a href="mailto:marcela.seiplova@seznam.cz">marcela.seiplova@seznam.cz</a></p>
       <p class="footer-copy">© <span id="year"></span> Salón MarSe · <a href="podminky.html">Podmínky služeb</a> · <a href="ochrana-udaju.html">Ochrana osobních údajů</a></p>
     </div>
   </footer>
 
   <!-- Mobilní spodní lišta -->
   <div class="dock" id="dock">
-    <a class="btn btn-plum" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji."><svg><use href="#i-sms"/></svg>SMS</a>
+    <a class="btn btn-plum" href="#rezervace"><svg><use href="#i-clock"/></svg>Rezervace</a>
+    <a class="btn btn-ghost" href="tel:+420734543120"><svg><use href="#i-phone"/></svg>Volat</a>
+    <a class="btn btn-ghost" href="sms:+420734543120?&body=Dobry%20den%2C%20mam%20zajem%20o%20vase%20sluzby.%20Prosim%2C%20kontaktujte%20me%2C%20abychom%20se%20domluvili%20na%20volnem%20terminu.%20Dekuji."><svg><use href="#i-sms"/></svg>SMS</a>
     <a class="btn btn-wa" href="https://wa.me/420734543120" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   </div>
 
