@@ -260,7 +260,7 @@
     }
 
     function freeSlots(date) {
-      if (!calendarLoaded) return [];
+      // bez kalendáře se nabízejí všechny časy jako přání, termín potvrzuje Marcela
       if (date.getDay() === 0 || date.getDay() === 6) return [];   // víkend jen po domluvě
       const d= days[iso(date)] || { closed: false, timed: [] };
       const need = bookingNeeds();
@@ -285,7 +285,7 @@
       for (let i = 0; i < 35; i++) {
         const d = new Date(base); d.setDate(base.getDate() + i);
         const slots = freeSlots(d);
-        if (calendarLoaded && !slots.length) continue;
+        if (!slots.length) continue;
         const label = `${DAYS[d.getDay()]} ${d.getDate()}. ${d.getMonth() + 1}.`;
         const o = document.createElement('option');
         o.value = iso(d); o.dataset.label = label;
@@ -315,7 +315,7 @@
 
     $('fDate').addEventListener('change', () => { dateChosen = true; fillTimes(); });
     // Změna služby / počtu osob / obce mění délku a rezervu → přepočítat nabídku termínů
-    ['fService', 'fPersons'].forEach(id => $(id).addEventListener('change', () => { if (calendarLoaded) fillDates(); }));
+    ['fService', 'fPersons'].forEach(id => $(id).addEventListener('change', () => fillDates()));
 
     function applyEvents(list) {
       days = {};
