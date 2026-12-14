@@ -504,16 +504,6 @@
       background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 24px 20px; box-shadow: var(--shadow-card); position: relative;
     }
     .contact-box::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--gold-light); border-radius: 24px; pointer-events: none; opacity: .7; }
-    .contact-btns { display: grid; gap: 12px; width: 100%; position: relative; z-index: 1; margin-top: 6px; }
-    @media (min-width: 560px) { .contact-btns { grid-template-columns: 1fr 1fr; } }
-    .c-btn { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 18px; border-radius: 22px; text-decoration: none; color: #fff; text-align: left; transition: transform .5s var(--ease); }
-    .c-btn:hover { transform: translateY(-4px); }
-    .c-btn .ic { width: 52px; height: 52px; border-radius: 50%; flex: none; display: grid; place-items: center; background: rgba(255,255,255,.18); }
-    .c-btn .ic svg { width: 28px; height: 28px; }
-    .c-btn small { display: block; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .75rem; opacity: .9; }
-    .c-btn b { display: block; font-family: var(--serif); font-size: 1.85rem; line-height: 1.05; white-space: nowrap; }
-    .c-call { background: linear-gradient(150deg, var(--plum) 0%, var(--plum-deep) 100%); box-shadow: 0 20px 40px -24px rgba(65,38,45,.8); }
-    .c-wa { background: linear-gradient(150deg, #23B95E 0%, #168A44 100%); box-shadow: 0 20px 40px -24px rgba(22,138,68,.8); }
     .contact-note { color: var(--ink-soft); font-size: 1rem; position: relative; }
     .contact-addr { font-style: normal; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--plum-deep); position: relative; }
     .contact-addr svg { width: 20px; height: 20px; color: var(--gold); flex: none; }
@@ -820,11 +810,25 @@ svg text { text-rendering: geometricPrecision; }
   .hero-cta .btn-wa { flex-grow: 1.3; }
   .hero-cta .btn-main { font-size: 1.05rem; }
 }
-.contact-btns .c-form, .contact-btns .c-call { grid-column: 1 / -1; }
-.c-form { background: linear-gradient(150deg, var(--plum) 0%, var(--plum-deep) 100%); box-shadow: 0 20px 40px -24px rgba(65,38,45,.8); }
-.c-form b { white-space: normal; }
-.contact-btns .c-call, .contact-btns .c-sms { background: #fff; color: var(--plum-deep); border: 1.5px solid var(--gold); box-shadow: none; }
-.contact-btns .c-call .ic, .contact-btns .c-sms .ic { background: rgba(94,58,67,.1); }
 .dock { grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 6px; padding: 8px; }
 .dock .btn { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .82rem; }
 .dock .btn svg { width: 22px; height: 22px; }
+
+/* ---------- Klid: nic neposkakuje, jen jemný pomalý odlesk (všude stejný) ---------- */
+.btn:hover, .aud-card:hover, .price-card:hover { transform: none; }
+.aud-card:hover .aud-icon, .step:hover .step-media img, .price-book:hover span, .pin:hover .dot { transform: none; }
+.btn::after { background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.2) 50%, transparent 75%); transform: translateX(-110%); transition: none; }
+.btn:hover::after { transform: translateX(110%); transition: transform 2.2s ease-in-out; }
+.btn-ghost::after { background: linear-gradient(110deg, transparent 25%, rgba(217,190,143,.22) 50%, transparent 75%); }
+
+/* ---------- Kontakt: stejná tlačítka jako v úvodu ---------- */
+.contact-cta { width: 100%; margin: 4px auto 0; justify-content: center; position: relative; z-index: 1; }
+.contact-pick { font-weight: 700; color: var(--ink-soft); position: relative; }
+
+/* ---------- Plovoucí okénka: hladké sklo bez fleků, klidný pohyb ---------- */
+.float-card { background: rgba(255,255,255,.72); animation: floatCalm 18s ease-in-out infinite; }
+.fc2.float-card { animation-delay: -9s; }
+.float-card::before { content: none; }
+.float-card strong, .float-card span { text-shadow: none; }
+@keyframes floatCalm { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-6px,0); } }
+@media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
