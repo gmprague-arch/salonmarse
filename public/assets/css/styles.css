@@ -127,8 +127,8 @@
     /* =====================================================================
        HLAVIČKA
        ===================================================================== */
-    .progress { position: fixed; top: 0; left: 0; height: 5px; width: 0; z-index: 100; border-radius: 0 5px 5px 0;
-      background: linear-gradient(90deg, var(--plum), #8A6238); transition: width .2s ease-out; }
+    .progress { position: fixed; top: 0; left: 0; height: 5px; width: 100%; transform: scaleX(0); transform-origin: left; z-index: 100; border-radius: 0 5px 5px 0;
+      background: linear-gradient(90deg, var(--plum), #8A6238); transition: transform .15s linear; }
     .header {
       position: sticky; top: 0; z-index: 60;
       background: rgba(252, 248, 244, 0.82); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
@@ -832,3 +832,11 @@ svg text { text-rendering: geometricPrecision; }
 .float-card strong, .float-card span { text-shadow: none; }
 @keyframes floatCalm { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-6px,0); } }
 @media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
+
+/* ---------- Plynulé vykreslování: z průsvitna do skutečna ---------- */
+.reveal { transform: translateY(18px); transition: opacity 1.7s cubic-bezier(.33,.1,.25,1), transform 1.9s cubic-bezier(.22,.61,.36,1); }
+.reveal.from-left { transform: translateX(-22px); }
+.reveal.from-right { transform: translateX(22px); }
+.reveal.zoom { transform: scale(.975); }
+.reveal.in { transform: none; }
+.blob { animation: none; }   /* velké rozmazané skvrny se nehýbou, při rolování to nezadrhává */

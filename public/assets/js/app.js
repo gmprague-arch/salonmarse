@@ -74,15 +74,53 @@
     function onScroll() {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - innerHeight;
-      $('progress').style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      $('progress').style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       header.classList.toggle('scrolled', y > 20);
       $('dock').classList.toggle('show', y > 500);
       let active = -1;
       sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) active = i; });
       navLinks.forEach((a, i) => a.classList.toggle('active', i === active));
     }
-    addEventListener('scroll', onScroll, { passive: true });
+    let scrollQueued = false;
+    addEventListener('scroll', () => {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
+    }, { passive: true });
     onScroll();
+
+    /* =====================================================================
+       PLYNULÉ ROLOVÁNÍ KOLEČKEM MYŠI
+       Dotyk, klávesnice a posuvník zůstávají, jak je má prohlížeč.
+       ===================================================================== */
+    if (!reduceMotion) {
+      let target = 0, current = 0, raf = 0, last = 0;
+      const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+      const scrollsItself = (el) => {
+        for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+          if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return true;
+        }
+        return false;
+      };
+      const step = (now) => {
+        const k = 1 - Math.pow(0.91, Math.min(64, now - last) / 16.7);   // stejně plynulé při 60 i 120 Hz
+        last = now;
+        current += (target - current) * k;
+        if (Math.abs(target - current) < 0.5) current = target;
+        window.scrollTo({ top: current, behavior: 'instant' });
+        raf = current === target ? 0 : requestAnimationFrame(step);
+      };
+      addEventListener('wheel', (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !e.deltaY || document.body.style.overflow === 'hidden' || scrollsItself(e.target)) return;
+        e.preventDefault();
+        if (!raf) { target = current = window.scrollY; }
+        const delta = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+        const max = document.documentElement.scrollHeight - innerHeight;
+        target = Math.max(0, Math.min(max, target + delta));
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+      }, { passive: false });
+      ['mousedown', 'keydown', 'touchstart'].forEach(type => addEventListener(type, stop, { passive: true }));
+    }
 
     /* =====================================================================
        SCROLL REVEAL + POČÍTADLA
@@ -104,7 +142,7 @@
         e.target.querySelectorAll('[data-count]').forEach(countUp);
         io.unobserve(e.target);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     // Úvod animovat hned po načtení
     requestAnimationFrame(() => $('heroText').classList.add('in'));
