@@ -9,9 +9,9 @@
     const RATE_PER_KM = 10;
     // Pravidla rezervací (z domluvy s majitelkou)
     const MAX_CLIENTS_PER_DAY = 2;   // nejvýše 2 klienti za den
-    const BUFFER_NEAR = 30;          // min. mezi klienty, do 10 km
-    const BUFFER_FAR = 60;           // min. mezi klienty, 10 km a více
-    const FAR_KM = 10;
+    const BUFFER_NEAR = 30;          // min. mezi klienty, do 15 km
+    const BUFFER_FAR = 60;           // min. mezi klienty, 15 km a více
+    const FAR_KM = 15;
     const SERVICE_MIN = 60;          // přístrojová pedikúra 50–60 min
     const SERVICE_MIN_LONG = 75;     // kompletní péče s lakováním
     const MIN_LEAD_HOURS = 2;        // nejblíže za 2 hodiny od teď
@@ -22,34 +22,34 @@
     // Obce: km od Loděnice, freeBase = doprava zdarma, map = pozice na mapě (%)
     const VILLAGES = [
       { id:'lodenice', name:'Loděnice', km:0, free:true, base:true, info:'Domovská základna Salónu MarSe', map:[48.3,48.8] },
-      { id:'opava', name:'Opava (celé město)', short:'OPAVA', km:10, city:true, major:true, info:'Město, Předměstí, Kateřinky, Jaktař, Kylešovice a další části', map:[83,63] },
-      { id:'holasovice', name:'Holasovice', km:2.5, free:true, major:true, info:'Sousední obec', map:[60,35] },
-      { id:'brumovice', name:'Brumovice', km:4, major:true, info:'Severozápadně od Loděnice', map:[32,26] },
-      { id:'velke-heraltice', name:'Velké Heraltice', km:5, major:true, info:'', map:[30,60] },
-      { id:'steborice', name:'Stěbořice', km:5, major:true, info:'Jižně od Loděnice', map:[49,68] },
+      { id:'opava', name:'Opava (celé město)', short:'OPAVA', km:13, city:true, major:true, info:'Město, Předměstí, Kateřinky, Jaktař, Kylešovice a další části', map:[83,63] },
+      { id:'holasovice', name:'Holasovice', km:1, free:true, major:true, info:'Sousední obec', map:[60,35] },
+      { id:'brumovice', name:'Brumovice', km:7, major:true, info:'Severozápadně od Loděnice', map:[32,26] },
+      { id:'velke-heraltice', name:'Velké Heraltice', km:10, major:true, info:'', map:[30,60] },
+      { id:'steborice', name:'Stěbořice', km:9, major:true, info:'Jižně od Loděnice', map:[49,68] },
       { id:'neplachovice', name:'Neplachovice', km:4, major:true, info:'Směrem na Opavu', map:[70,51] },
-      { id:'slavkov', name:'Slavkov u Opavy', short:'Slavkov', km:9, major:true, info:'', map:[55,83] },
-      { id:'otice', name:'Otice', km:10, major:true, info:'', map:[73,82] },
-      { id:'branka', name:'Branka u Opavy', short:'Branka', km:11, major:true, info:'Jižně od Opavy', map:[88,85] },
-      { id:'jakartovice', name:'Jakartovice', km:10, major:true, info:'Na západě okruhu', map:[13,63] },
-      { id:'uvalno', name:'Úvalno', km:7, major:true, info:'Za Brumovicemi', map:[20,15] },
-      { id:'litultovice', name:'Litultovice', km:9, major:true, info:'', map:[26,83] },
-      { id:'sosnova', name:'Sosnová', km:6, major:true, info:'U Velkých Heraltic', map:[20,49] },
-      { id:'dolni-zivotice', name:'Dolní Životice', km:10, major:true, info:'', map:[41,90] },
-      { id:'hlavnice', name:'Hlavnice', km:8, major:true, info:'', map:[38,75] },
-      { id:'lichnov', name:'Lichnov', km:10, major:true, info:'Za Úblem', map:[11,25] },
-      { id:'skrochovice', name:'Skrochovice', km:3.5, info:'Směrem na Brumovice', map:[38,36] },
-      { id:'ublo', name:'Úblo', km:6.5, info:'Západně u Brumovic', map:[21,34] },
-      { id:'stemplovec', name:'Štemplovec', km:2, free:true, info:'Sousední obec', map:[40,59] },
-      { id:'chvalikovice', name:'Chvalíkovice', km:12, info:'U Opavy' },
+      { id:'slavkov', name:'Slavkov u Opavy', short:'Slavkov', km:13, major:true, info:'', map:[55,83] },
+      { id:'otice', name:'Otice', km:16, major:true, info:'', map:[73,82] },
+      { id:'branka', name:'Branka u Opavy', short:'Branka', km:18, major:true, info:'Jižně od Opavy', map:[88,85] },
+      { id:'jakartovice', name:'Jakartovice', km:23, major:true, info:'Na západě okruhu', map:[13,63] },
+      { id:'uvalno', name:'Úvalno', km:9, major:true, info:'Za Brumovicemi', map:[20,15] },
+      { id:'litultovice', name:'Litultovice', km:16, major:true, info:'', map:[26,83] },
+      { id:'sosnova', name:'Sosnová', km:14, major:true, info:'U Velkých Heraltic', map:[20,49] },
+      { id:'dolni-zivotice', name:'Dolní Životice', km:15, major:true, info:'', map:[41,90] },
+      { id:'hlavnice', name:'Hlavnice', km:16, major:true, info:'', map:[38,75] },
+      { id:'lichnov', name:'Lichnov', km:19, major:true, info:'Za Úblem', map:[11,25] },
+      { id:'skrochovice', name:'Skrochovice', km:4, info:'Směrem na Brumovice', map:[38,36] },
+      { id:'ublo', name:'Úblo', km:10, info:'Západně u Brumovic', map:[21,34] },
+      { id:'stemplovec', name:'Štemplovec', km:3, free:true, info:'Sousední obec', map:[40,59] },
+      { id:'chvalikovice', name:'Chvalíkovice', km:23, info:'U Opavy' },
       { id:'brezova', name:'Březová', km:12, info:'' },
-      { id:'kamenec', name:'Kamenec', km:2, free:true, info:'Sousední obec' },
-      { id:'tabor', name:'Tábor (Velké Heraltice)', km:2.5, free:true, info:'Těsně u Loděnice' },
-      { id:'jezdkovice', name:'Jezdkovice', km:6, info:'U Stěbořic' },
-      { id:'sadek', name:'Sádek', km:5, info:'U Velkých Heraltic' },
-      { id:'kosetice', name:'Košetice', km:7, info:'U Velkých Heraltic' },
-      { id:'stablovice', name:'Štáblovice', km:8, info:'Jižně od Stěbořic' },
-      { id:'mladecko', name:'Mladecko', km:8, info:'U Litultovic' },
+      { id:'kamenec', name:'Kamenec', km:4, free:true, info:'Sousední obec' },
+      { id:'tabor', name:'Tábor (Velké Heraltice)', km:3, free:true, info:'Těsně u Loděnice' },
+      { id:'jezdkovice', name:'Jezdkovice', km:12, info:'U Stěbořic' },
+      { id:'sadek', name:'Sádek', km:11, info:'U Velkých Heraltic' },
+      { id:'kosetice', name:'Košetice', km:12, info:'U Velkých Heraltic' },
+      { id:'stablovice', name:'Štáblovice', km:21, info:'Jižně od Stěbořic' },
+      { id:'mladecko', name:'Mladecko', km:18, info:'U Litultovic' },
       { id:'jina', name:'Jiná obec (upřesním ve zprávě)', short:'Jiná obec', km:null, info:'Ráda za vámi po domluvě přijedu i jinam' }
     ];
 
@@ -310,7 +310,7 @@
         const st = new Date(date.getFullYear(), date.getMonth(), date.getDate(), +slot.slice(0, 2), +slot.slice(3, 5)).getTime();
         if (st < now + MIN_LEAD_HOURS * 3600000) return false;
         const en = st + need.minutes * 60000;
-        // mezi klienty musí být rezerva na přejezd (30 min do 10 km, jinak 60 min)
+        // mezi klienty musí být rezerva na přejezd (30 min do 15 km, jinak 60 min)
         return d.timed.every(ev => en + buf <= ev.s.getTime() || st >= ev.e.getTime() + buf);
       });
     }
