@@ -40,7 +40,7 @@
       { id:'lichnov', name:'Lichnov', km:10, major:true, info:'Za Úblem', map:[11,25] },
       { id:'skrochovice', name:'Skrochovice', km:3.5, info:'Směrem na Brumovice', map:[38,36] },
       { id:'ublo', name:'Úblo', km:6.5, info:'Západně u Brumovic', map:[21,34] },
-      { id:'stemplovec', name:'Štemplovec', km:2, free:true, info:'Sousední obec', map:[41,55] },
+      { id:'stemplovec', name:'Štemplovec', km:2, free:true, info:'Sousední obec', map:[40,59] },
       { id:'chvalikovice', name:'Chvalíkovice', km:12, info:'U Opavy' },
       { id:'brezova', name:'Březová', km:12, info:'' },
       { id:'kamenec', name:'Kamenec', km:2, free:true, info:'Sousední obec' },
@@ -182,7 +182,8 @@
       sorted.forEach(v => {
         const o = document.createElement('option');
         o.value = v.id;
-        o.textContent = v.name + (v.km != null && v.km > 0 ? ` (${String(v.km).replace('.', ',')} km)` : '');
+        const price = fee(v), dist = v.km > 0 ? `${String(v.km).replace('.', ',')} km, ` : '';
+        o.textContent = v.name + (price == null ? '' : ` (${dist}${price === 0 ? 'zdarma' : `celkem ${price} Kč`})`);
         sel.appendChild(o);
       });
     });
@@ -216,7 +217,7 @@
         const cx = parseFloat(p.style.left) / 100 * W, cy = parseFloat(p.style.top) / 100 * H;
         const top = cy - p.offsetHeight / 2;
         const lt = top + lbl.offsetTop, dt = top + dot.offsetTop;
-        const rank = p.classList.contains('sel') ? 0 : p.classList.contains('base') ? 1 : p.classList.contains('city') ? 2 : p.classList.contains('major') ? 3 : 4;
+        const rank = p.classList.contains('sel') ? 0 : p.classList.contains('base') ? 1 : p.classList.contains('city') || p.dataset.id === 'stemplovec' ? 2 : p.classList.contains('major') ? 3 : 4;
         return {
           p, rank, shown: lbl.offsetWidth > 0,
           lab: { l: cx - lbl.offsetWidth / 2, r: cx + lbl.offsetWidth / 2, t: lt, b: lt + lbl.offsetHeight },
@@ -253,7 +254,7 @@
       $('vInfo').textContent = v.info || 'Obec v mém okruhu působnosti';
       const f = fee(v);
       $('vKm').textContent = v.km == null ? 'dle domluvy' : (String(v.km).replace('.', ',') + ' km');
-      $('vFee').textContent = f === 0 ? 'zdarma' : (f == null ? 'dle domluvy' : `cca ${f} Kč`);
+      $('vFee').textContent = f === 0 ? 'zdarma' : (f == null ? 'dle domluvy' : `celkem ${f} Kč (${RATE_PER_KM} Kč/km)`);
       $('vFee').className = f === 0 ? 'free' : '';
       $('mapBook').textContent = 'Objednat: ' + (v.short && !v.city ? v.short : v.name.replace(' (celé město)', ''));
       // trasa z Loděnice
@@ -404,7 +405,7 @@
       if (many) { bonus.className = 'bonus'; bonus.textContent = '✓ Při 2 a více osobách je doprava zdarma'; }
       else if (f === 0) { bonus.className = 'bonus'; bonus.textContent = `✓ Doprava do obce ${v.short || v.name} je zdarma`; }
       else if (f == null) { bonus.className = 'bonus neutral'; bonus.textContent = 'Tip: při 2 a více osobách na jedné adrese je doprava zdarma'; }
-      else { bonus.className = 'bonus neutral'; bonus.textContent = `Doprava cca ${f} Kč · při 2+ osobách zdarma`; }
+      else { bonus.className = 'bonus neutral'; bonus.textContent = `Doprava ${String(v.km).replace('.', ',')} km, celkem ${f} Kč (${RATE_PER_KM} Kč/km) · při 2+ osobách zdarma`; }
 
       const when = dateLabel === 'dle domluvy' ? 'dle domluvy' : `${dateLabel}${time ? ' v ' + time : ''}`;
       const msg = `Dobrý den, paní Seiplová, ráda/rád bych se objednal/a na: ${service}. Termín: ${when}. Obec: ${v.name}. Počet osob: ${persons}. Děkuji!`;

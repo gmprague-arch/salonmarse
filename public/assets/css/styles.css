@@ -840,3 +840,6 @@ svg text { text-rendering: geometricPrecision; }
 .reveal.zoom { transform: scale(.975); }
 .reveal.in { transform: none; }
 .blob { animation: none; }   /* velké rozmazané skvrny se nehýbou, při rolování to nezadrhává */
+
+/* Štemplovec má popisek vidět i na mobilu */
+@media (max-width: 600px) { .pin.pin[data-id="stemplovec"]:not(.major) .lbl { display: block; } }
