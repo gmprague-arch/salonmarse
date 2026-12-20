@@ -27,7 +27,7 @@
       { id:'brumovice', name:'Brumovice', km:7, major:true, info:'Severozápadně od Loděnice', map:[32,26] },
       { id:'velke-heraltice', name:'Velké Heraltice', km:10, major:true, info:'', map:[30,60] },
       { id:'steborice', name:'Stěbořice', km:9, major:true, info:'Jižně od Loděnice', map:[49,68] },
-      { id:'neplachovice', name:'Neplachovice', km:4, major:true, info:'Směrem na Opavu', map:[70,51] },
+      { id:'neplachovice', name:'Neplachovice', km:4, free:true, major:true, info:'Směrem na Opavu', map:[70,51] },
       { id:'slavkov', name:'Slavkov u Opavy', short:'Slavkov', km:13, major:true, info:'', map:[55,83] },
       { id:'otice', name:'Otice', km:16, major:true, info:'', map:[73,82] },
       { id:'branka', name:'Branka u Opavy', short:'Branka', km:18, major:true, info:'Jižně od Opavy', map:[88,85] },
@@ -37,7 +37,6 @@
       { id:'sosnova', name:'Sosnová', km:14, major:true, info:'U Velkých Heraltic', map:[20,49] },
       { id:'dolni-zivotice', name:'Dolní Životice', km:15, major:true, info:'', map:[41,90] },
       { id:'hlavnice', name:'Hlavnice', km:16, major:true, info:'', map:[38,75] },
-      { id:'lichnov', name:'Lichnov', km:19, major:true, info:'Za Úblem', map:[11,25] },
       { id:'skrochovice', name:'Skrochovice', km:4, info:'Směrem na Brumovice', map:[38,36] },
       { id:'ublo', name:'Úblo', km:10, info:'Západně u Brumovic', map:[21,34] },
       { id:'stemplovec', name:'Štemplovec', km:3, free:true, info:'Sousední obec', map:[40,59] },
@@ -48,7 +47,6 @@
       { id:'jezdkovice', name:'Jezdkovice', km:12, info:'U Stěbořic' },
       { id:'sadek', name:'Sádek', km:11, info:'U Velkých Heraltic' },
       { id:'kosetice', name:'Košetice', km:12, info:'U Velkých Heraltic' },
-      { id:'stablovice', name:'Štáblovice', km:21, info:'Jižně od Stěbořic' },
       { id:'mladecko', name:'Mladecko', km:18, info:'U Litultovic' },
       { id:'jina', name:'Jiná obec (upřesním ve zprávě)', short:'Jiná obec', km:null, info:'Ráda za vámi po domluvě přijedu i jinam' }
     ];
@@ -398,14 +396,13 @@
       const service = $('fService').value;
       const persons = $('fPersons').value;
       const v = VILLAGES.find(x => x.id === currentVillage) || VILLAGES[0];
-      const many = !persons.startsWith('1');
       const f = fee(v);
 
       const bonus = $('bonus');
-      if (many) { bonus.className = 'bonus'; bonus.textContent = '✓ Při 2 a více osobách je doprava zdarma'; }
-      else if (f === 0) { bonus.className = 'bonus'; bonus.textContent = `✓ Doprava do obce ${v.short || v.name} je zdarma`; }
-      else if (f == null) { bonus.className = 'bonus neutral'; bonus.textContent = 'Tip: při 2 a více osobách na jedné adrese je doprava zdarma'; }
-      else { bonus.className = 'bonus neutral'; bonus.textContent = `Doprava ${String(v.km).replace('.', ',')} km, celkem ${f} Kč (${RATE_PER_KM} Kč/km) · při 2+ osobách zdarma`; }
+      
+      if (f === 0) { bonus.className = 'bonus'; bonus.textContent = `✓ Doprava do obce ${v.short || v.name} je zdarma`; }
+      else if (f == null) { bonus.className = 'bonus neutral'; bonus.textContent = 'Cenu dopravy domluvíme'; }
+      else { bonus.className = 'bonus neutral'; bonus.textContent = `Doprava ${String(v.km).replace('.', ',')} km, celkem ${f} Kč (${RATE_PER_KM} Kč/km)`; }
 
       const when = dateLabel === 'dle domluvy' ? 'dle domluvy' : `${dateLabel}${time ? ' v ' + time : ''}`;
       const msg = `Dobrý den, paní Seiplová, ráda/rád bych se objednal/a na: ${service}. Termín: ${when}. Obec: ${v.name}. Počet osob: ${persons}. Děkuji!`;

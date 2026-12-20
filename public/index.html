@@ -40,7 +40,7 @@
     "priceRange": "350 Kč – 790 Kč",
     "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "16:00" },
     "address": { "@type": "PostalAddress", "streetAddress": "Loděnice 88", "addressLocality": "Holasovice", "addressRegion": "Moravskoslezský kraj", "postalCode": "747 74", "addressCountry": "CZ" },
-    "areaServed": ["Opava","Loděnice","Holasovice","Brumovice","Skrochovice","Úblo","Velké Heraltice","Stěbořice","Neplachovice","Slavkov","Otice","Branka u Opavy","Jakartovice","Úvalno","Litultovice","Sosnová","Dolní Životice","Hlavnice","Lichnov","Štemplovec","Jezdkovice","Sádek","Košetice","Tábor","Kamenec","Štáblovice","Mladecko","Březová","Chvalíkovice"],
+    "areaServed": ["Opava","Loděnice","Holasovice","Brumovice","Skrochovice","Úblo","Velké Heraltice","Stěbořice","Neplachovice","Slavkov","Otice","Branka u Opavy","Jakartovice","Úvalno","Litultovice","Sosnová","Dolní Životice","Hlavnice","Štemplovec","Jezdkovice","Sádek","Košetice","Tábor","Kamenec","Mladecko","Březová","Chvalíkovice"],
     "url": "https://salonmarse.cz/",
     "image": "https://salonmarse.cz/assets/img/marcela.jpg",
     "logo": "https://salonmarse.cz/assets/img/marcela.jpg",
@@ -62,11 +62,11 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Co musím mít doma připravené?", "acceptedAnswer": { "@type": "Answer", "text": "Stačí pohodlné křeslo nebo židle. Přístroj, nástroje, osvětlení i hygienické podložky si přivezu s sebou." } },
+      { "@type": "Question", "name": "Co musím mít doma připravené?", "acceptedAnswer": { "@type": "Answer", "text": "Stačí pohodlné křeslo nebo židle a přístup k elektřině. Přístroj, nástroje, osvětlení i hygienické podložky si přivezu s sebou." } },
       { "@type": "Question", "name": "Jak dlouho ošetření trvá?", "acceptedAnswer": { "@type": "Answer", "text": "Přístrojová pedikúra trvá přibližně 50–60 minut, kompletní péče s lakováním nebo gel lakem asi 75 minut." } },
-      { "@type": "Question", "name": "Je pedikúra vhodná pro diabetiky?", "acceptedAnswer": { "@type": "Answer", "text": "Ano. Suchá přístrojová pedikúra s odsáváním je šetrná a vhodná i pro diabetiky. Pracuji se sterilními nástroji a jednorázovými pomůckami." } },
-      { "@type": "Question", "name": "Kolik stojí doprava?", "acceptedAnswer": { "@type": "Answer", "text": "V Loděnici a nejbližším okolí je doprava zdarma, do ostatních obcí účtuji 10 Kč za kilometr. Když se objednáte dva a více lidí na jedné adrese, je doprava vždy zdarma." } },
-      { "@type": "Question", "name": "Jak se objednám?", "acceptedAnswer": { "@type": "Answer", "text": "Nejpohodlněji vyplňte rezervaci na webu, zpráva se připraví sama a odešlete ji přes WhatsApp nebo SMS. Můžete mi také na číslo 734 543 120 zavolat, poslat SMS nebo napsat na WhatsApp. Když právě ošetřuji a hovor nezvednu, ozvu se vám zpátky." } }
+      { "@type": "Question", "name": "Je pedikúra vhodná pro diabetiky?", "acceptedAnswer": { "@type": "Answer", "text": "Ano. Suchá přístrojová pedikúra s odsáváním je šetrná a vhodná i pro diabetiky. Pracuji se sterilními nástroji a jednorázovými pomůckami. Na požádání vystavím doklad o zaplacení. Diabetici ho mohou zkusit uplatnit u své zdravotní pojišťovny, zda a kolik přispěje, záleží na pojišťovně." } },
+      { "@type": "Question", "name": "Kolik stojí doprava?", "acceptedAnswer": { "@type": "Answer", "text": "V Loděnici a nejbližším okolí je doprava zdarma, do ostatních obcí účtuji 10 Kč za kilometr." } },
+      { "@type": "Question", "name": "Jak se objednám?", "acceptedAnswer": { "@type": "Answer", "text": "Nejpohodlněji vyplňte rezervaci na webu, zpráva se připraví sama a odešlete ji přes WhatsApp nebo SMS. Na číslo 734 543 120 raději pište než volejte, při ošetřování hovor nezvednu." } }
     ]
   }
   </script>
@@ -474,7 +474,6 @@
         <div class="transport">
           <div class="t-card reveal"><b>Zdarma</b><span>doprava v Loděnici a nejbližším okolí</span></div>
           <div class="t-card reveal d1"><b>10 Kč / km</b><span>ostatní obce v okolí</span></div>
-          <div class="t-card hl reveal d2"><b>2+ osoby</b><span>na jedné adrese = doprava vždy zdarma</span></div>
         </div>
       </div>
     </section>
@@ -511,8 +510,7 @@
             </div>
             <div class="fee-box">
               <div class="row"><span>Vzdálenost</span><b id="vKm">0 km</b></div>
-              <div class="row"><span>Doprava (1 osoba)</span><b id="vFee">zdarma</b></div>
-              <div class="row"><span>Doprava (2+ osoby)</span><b class="free">zdarma</b></div>
+              <div class="row"><span>Doprava</span><b id="vFee">zdarma</b></div>
             </div>
             <button class="btn btn-plum" type="button" id="mapBook">Objednat sem</button>
           </aside>
@@ -533,7 +531,7 @@
         <div class="section-head center reveal">
           <span class="eyebrow both is-centered">Rezervace</span>
           <h2 class="h2">Objednejte se <em>snadno</em></h2>
-          <p class="lead">Vyberte termín a službu, zpráva se připraví sama. Nebo mi zavolejte či napište — ráda vše domluvím.</p>
+          <p class="lead">Vyberte termín a službu, zpráva se připraví sama. Nebo mi napište — ráda vše domluvím.</p>
         </div>
 
         <div class="booking reveal zoom">
@@ -587,11 +585,11 @@
           <h2 class="h2">Na co se často <em>ptáte</em></h2>
         </div>
         <div class="faq">
-          <details class="reveal"><summary>Co musím mít doma připravené?<span class="plus">+</span></summary><p class="ans">Stačí pohodlné křeslo nebo židle. Přístroj, nástroje, osvětlení i hygienické podložky si přivezu s sebou.</p></details>
+          <details class="reveal"><summary>Co musím mít doma připravené?<span class="plus">+</span></summary><p class="ans">Stačí pohodlné křeslo nebo židle a přístup k elektřině. Přístroj, nástroje, osvětlení i hygienické podložky si přivezu s sebou.</p></details>
           <details class="reveal"><summary>Jak dlouho ošetření trvá?<span class="plus">+</span></summary><p class="ans">Přístrojová pedikúra trvá přibližně 50–60 minut, kompletní péče s lakováním nebo gel lakem asi 75 minut.</p></details>
-          <details class="reveal"><summary>Je pedikúra vhodná pro diabetiky?<span class="plus">+</span></summary><p class="ans">Ano. Suchá přístrojová pedikúra s odsáváním je šetrná a vhodná i pro diabetiky. Pracuji se sterilními nástroji a jednorázovými pomůckami.</p></details>
-          <details class="reveal"><summary>Kolik stojí doprava?<span class="plus">+</span></summary><p class="ans">V Loděnici a nejbližším okolí je doprava zdarma, do ostatních obcí účtuji 10 Kč za kilometr. Když se objednáte dva a více lidí na jedné adrese, je doprava vždy zdarma.</p></details>
-          <details class="reveal"><summary>Jak se objednám?<span class="plus">+</span></summary><p class="ans">Nejpohodlněji vyplňte rezervaci na webu, zpráva se připraví sama a odešlete ji přes WhatsApp nebo SMS. Můžete mi také na číslo 734 543 120 zavolat, poslat SMS nebo napsat na WhatsApp. Když právě ošetřuji a hovor nezvednu, ozvu se vám zpátky.</p></details>
+          <details class="reveal"><summary>Je pedikúra vhodná pro diabetiky?<span class="plus">+</span></summary><p class="ans">Ano. Suchá přístrojová pedikúra s odsáváním je šetrná a vhodná i pro diabetiky. Pracuji se sterilními nástroji a jednorázovými pomůckami. Na požádání vystavím doklad o zaplacení. Diabetici ho mohou zkusit uplatnit u své zdravotní pojišťovny, zda a kolik přispěje, záleží na pojišťovně.</p></details>
+          <details class="reveal"><summary>Kolik stojí doprava?<span class="plus">+</span></summary><p class="ans">V Loděnici a nejbližším okolí je doprava zdarma, do ostatních obcí účtuji 10 Kč za kilometr.</p></details>
+          <details class="reveal"><summary>Jak se objednám?<span class="plus">+</span></summary><p class="ans">Nejpohodlněji vyplňte rezervaci na webu, zpráva se připraví sama a odešlete ji přes WhatsApp nebo SMS. Na číslo 734 543 120 raději pište než volejte, při ošetřování hovor nezvednu.</p></details>
         </div>
       </div>
     </section>
