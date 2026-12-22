@@ -843,3 +843,31 @@ svg text { text-rendering: geometricPrecision; }
 
 /* Štemplovec má popisek vidět i na mobilu */
 @media (max-width: 600px) { .pin.pin[data-id="stemplovec"]:not(.major) .lbl { display: block; } }
+
+/* =====================================================================
+   DOTAZNÍK PRO MARCELU (dotaznik.html)
+   ===================================================================== */
+.quiz .lead { margin-bottom: 8px; }
+.quiz-hint { color: var(--ink-soft); font-size: .95rem; }
+.quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; position: sticky; top: 0; z-index: 5; background: var(--ivory); padding: 10px 0; }
+.quiz-tab { flex: 1 1 auto; font: inherit; font-weight: 700; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--plum-deep); cursor: pointer; }
+.quiz-tab[aria-selected="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
+.quiz-tab:focus-visible, .quiz-opt input:focus-visible, .quiz-note:focus-visible, .quiz-reset:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.quiz-q { border: 1px solid var(--line); border-radius: 18px; background: var(--white); padding: 16px 18px 18px; margin: 0 0 16px; min-width: 0; }
+.quiz-q legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; color: var(--plum-deep); }
+.quiz-q legend + * { clear: both; }
+.quiz-opts { display: grid; gap: 8px; margin: 8px 0 12px; }
+.quiz-opts .quiz-hint { margin: 0; }
+.quiz-opt { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; background: var(--ivory); }
+.quiz-opt:has(input:checked) { border-color: var(--plum); background: var(--blush); }
+.quiz-opt input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--plum); }
+.quiz-letter { font-weight: 800; color: var(--plum); min-width: 1ch; }
+.quiz-letter:empty { display: none; }
+.quiz-note-label { display: block; font-size: .95rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+.quiz-note { width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); resize: vertical; }
+.quiz-send { margin-top: 32px; padding: 20px; border-radius: 18px; background: var(--cream); }
+.quiz-send h2 { margin-top: 0; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.quiz-reset { font: inherit; background: none; border: 0; padding: 8px 0; color: var(--ink-soft); text-decoration: underline; cursor: pointer; min-height: 44px; }
+.quiz-offscreen { position: fixed; left: -9999px; top: 0; }
+@media (max-width: 520px) { .quiz-tabs { flex-wrap: nowrap; } .quiz-tab { padding: 0 10px; font-size: .95rem; } }

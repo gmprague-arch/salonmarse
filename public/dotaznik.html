@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dotazník pro Marcelu | Salón MarSe</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#5E3A43">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="legal-page">
+  <main class="container legal quiz">
+    <p><a class="legal-back" href="index.html">← Zpět na web</a></p>
+    <h1 class="h2">Ahoj Marcelo</h1>
+    <p class="lead">Máme pro tebe dva dotazníky. První je o marketingu a propagaci, druhý o letáku do schránek. U většiny otázek stačí vybrat jednu ze tří možností, kde chceš, dopiš poznámku.</p>
+    <p class="quiz-hint">Odpovědi se ti průběžně ukládají v tomhle telefonu nebo počítači, takže můžeš přestat a pokračovat později. Nikam se neposílají, dokud na konci neklikneš na Odeslat.</p>
+
+    <div class="quiz-tabs" role="tablist" aria-label="Dotazníky">
+      <button type="button" class="quiz-tab" role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="true">1. Marketing a propagace</button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-letak" aria-controls="panel-letak" aria-selected="false" tabindex="-1">2. Leták</button>
+    </div>
+
+    <section class="quiz-panel" id="panel-marketing" role="tabpanel" aria-labelledby="tab-marketing">
+      <div class="quiz-list" data-set="marketing"></div>
+      <p><button type="button" class="btn btn-plum btn-sm" id="go-letak">Pokračovat na dotazník k letáku →</button></p>
+    </section>
+
+    <section class="quiz-panel" id="panel-letak" role="tabpanel" aria-labelledby="tab-letak" hidden>
+      <p class="quiz-hint">Možnost A je vždy to, co je na letáku teď. Obrázek letáku ti posílá Mirek ve zprávě.</p>
+      <div class="quiz-list" data-set="letak"></div>
+    </section>
+
+    <section class="quiz-send" aria-labelledby="send-title">
+      <h2 id="send-title">Odeslat odpovědi</h2>
+      <p id="quiz-progress" class="quiz-hint" aria-live="polite"></p>
+      <p>Tlačítko otevře WhatsApp s hotovou zprávou. Vyber v něm Mirka a zprávu odešli.</p>
+      <div class="quiz-actions">
+        <a class="btn btn-wa btn-sm" id="send-wa" href="https://wa.me/" rel="noopener noreferrer" target="_blank">Odeslat přes WhatsApp</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="copy-answers">Zkopírovat odpovědi</button>
+      </div>
+      <p id="copy-status" class="quiz-hint" aria-live="polite"></p>
+      <p><button type="button" class="quiz-reset" id="reset-answers">Smazat odpovědi a začít znovu</button></p>
+    </section>
+  </main>
+  <script src="assets/js/dotaznik.js"></script>
+</body>
+</html>
