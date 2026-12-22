@@ -1,10 +1,12 @@
 /* Dotazník pro Marcelu (dotaznik.html).
    Otázky jsou v poli SETS níže: úprava textu = úprava tady.
-   Odpovědi se ukládají jen v prohlížeči (localStorage) a odcházejí až přes WhatsApp nebo schránku. */
+   Odpovědi se ukládají jen v prohlížeči (localStorage). Tlačítko Odeslat je pošle přes Web3Forms
+   na e-mail gmprague@gmail.com (stejný klíč jako minulý dotazník). Klíč je veřejný, jen určuje, kam mail dorazí. */
 (function () {
   'use strict';
 
   const STORE = 'marse-dotaznik-v1';
+  const KEY = 'a6655ebc-4e0a-4e82-a96c-0a6bb2c7967d';
 
   // typ: 'one' = jedna z možností, 'many' = více možností, 'text' = jen text
   const SETS = {
@@ -145,7 +147,6 @@
     let done = 0, all = 0;
     Object.keys(SETS).forEach(k => SETS[k].items.forEach(it => { all++; if (answered(it)) done++; }));
     document.getElementById('quiz-progress').textContent = 'Zodpovězeno ' + done + ' z ' + all + ' otázek.';
-    document.getElementById('send-wa').href = 'https://wa.me/?text=' + encodeURIComponent(buildText());
   }
 
   // záložky
@@ -172,10 +173,34 @@
     show(t); t.scrollIntoView({ block: 'start' }); t.focus();
   });
 
+  const sendBtn = document.getElementById('send-answers');
+  const sendStatus = document.getElementById('send-status');
+  sendBtn.addEventListener('click', async () => {
+    sendBtn.disabled = true;
+    sendStatus.textContent = 'Odesílám…';
+    let ok = false;
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: KEY, subject: 'Salón MarSe: dotazník marketing a leták – odpovědi od Marcely', from_name: 'Dotazník Salón MarSe', message: buildText() })
+      });
+      ok = r.ok && (await r.json()).success;
+    } catch (e) { ok = false; }
+    sendBtn.disabled = false;
+    if (ok) {
+      sendStatus.textContent = 'Hotovo, odpovědi jsou odeslané. Díky, Marcelo! Když něco změníš, můžeš je poslat znovu.';
+      document.getElementById('send-fallback').hidden = true;
+    } else {
+      sendStatus.textContent = 'Odeslání se nepovedlo. Odpovědi zůstaly uložené, zkus to za chvíli znovu, nebo je zkopíruj a pošli Mirkovi zprávou.';
+      document.getElementById('send-fallback').hidden = false;
+    }
+  });
+
   document.getElementById('copy-answers').addEventListener('click', () => {
     const status = document.getElementById('copy-status');
     const text = buildText();
-    const done = () => { status.textContent = 'Odpovědi jsou zkopírované. Vlož je do zprávy Mirkovi.'; };
+    const done = () => { status.textContent = 'Odpovědi jsou zkopírované. Vlož je do zprávy nebo e-mailu Mirkovi.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, () => fallback(text, done, status));
     } else {
@@ -186,8 +211,8 @@
     const ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.className = 'quiz-offscreen';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy') ? done() : (status.textContent = 'Kopírování se nepovedlo, použij tlačítko WhatsApp.'); }
-    catch (e) { status.textContent = 'Kopírování se nepovedlo, použij tlačítko WhatsApp.'; }
+    try { document.execCommand('copy') ? done() : (status.textContent = 'Kopírování se nepovedlo.'); }
+    catch (e) { status.textContent = 'Kopírování se nepovedlo.'; }
     ta.remove();
   }
 

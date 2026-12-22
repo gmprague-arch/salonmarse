@@ -871,3 +871,4 @@ svg text { text-rendering: geometricPrecision; }
 .quiz-reset { font: inherit; background: none; border: 0; padding: 8px 0; color: var(--ink-soft); text-decoration: underline; cursor: pointer; min-height: 44px; }
 .quiz-offscreen { position: fixed; left: -9999px; top: 0; }
 @media (max-width: 520px) { .quiz-tabs { flex-wrap: nowrap; } .quiz-tab { padding: 0 10px; font-size: .95rem; } }
+.quiz-status { font-weight: 600; color: var(--plum-deep); }

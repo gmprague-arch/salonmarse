@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#5E3A43">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,9 +38,12 @@
     <section class="quiz-send" aria-labelledby="send-title">
       <h2 id="send-title">Odeslat odpovědi</h2>
       <p id="quiz-progress" class="quiz-hint" aria-live="polite"></p>
-      <p>Tlačítko otevře WhatsApp s hotovou zprávou. Vyber v něm Mirka a zprávu odešli.</p>
+      <p>Než odešleš, projdi obě záložky: Marketing i Leták. Po kliknutí na Odeslat přijdou odpovědi Mirkovi e-mailem.</p>
       <div class="quiz-actions">
-        <a class="btn btn-wa btn-sm" id="send-wa" href="https://wa.me/" rel="noopener noreferrer" target="_blank">Odeslat přes WhatsApp</a>
+        <button type="button" class="btn btn-plum btn-sm" id="send-answers">Odeslat odpovědi</button>
+      </div>
+      <p id="send-status" class="quiz-status" aria-live="polite"></p>
+      <div class="quiz-actions" id="send-fallback" hidden>
         <button type="button" class="btn btn-ghost btn-sm" id="copy-answers">Zkopírovat odpovědi</button>
       </div>
       <p id="copy-status" class="quiz-hint" aria-live="polite"></p>
