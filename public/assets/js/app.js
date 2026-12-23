@@ -7,6 +7,7 @@
     const WA = '420734543120';
     const CALENDAR_URL = 'https://salonmarse-kalendar.salonmarse.workers.dev';   // Cloudflare Worker (worker/kalendar-worker.js); prázdné = kalendář vypnutý
     const RATE_PER_KM = 10;
+    const FREE_KM = 10;              // do 10 km od Loděnice doprava zdarma, dál 10 Kč za každý km
     // Pravidla rezervací (z domluvy s majitelkou)
     const MAX_CLIENTS_PER_DAY = 2;   // nejvýše 2 klienti za den
     const BUFFER_NEAR = 30;          // min. mezi klienty, do 15 km
@@ -31,7 +32,6 @@
       { id:'slavkov', name:'Slavkov u Opavy', short:'Slavkov', km:13, major:true, info:'', map:[55,83] },
       { id:'otice', name:'Otice', km:16, major:true, info:'', map:[73,82] },
       { id:'branka', name:'Branka u Opavy', short:'Branka', km:18, major:true, info:'Jižně od Opavy', map:[88,85] },
-      { id:'jakartovice', name:'Jakartovice', km:23, major:true, info:'Na západě okruhu', map:[13,63] },
       { id:'uvalno', name:'Úvalno', km:9, major:true, info:'Za Brumovicemi', map:[20,15] },
       { id:'litultovice', name:'Litultovice', km:16, major:true, info:'', map:[26,83] },
       { id:'sosnova', name:'Sosnová', km:14, major:true, info:'U Velkých Heraltic', map:[20,49] },
@@ -40,19 +40,17 @@
       { id:'skrochovice', name:'Skrochovice', km:4, info:'Směrem na Brumovice', map:[38,36] },
       { id:'ublo', name:'Úblo', km:10, info:'Západně u Brumovic', map:[21,34] },
       { id:'stemplovec', name:'Štemplovec', km:3, free:true, info:'Sousední obec', map:[40,59] },
-      { id:'chvalikovice', name:'Chvalíkovice', km:23, info:'U Opavy' },
       { id:'brezova', name:'Březová', km:12, info:'' },
       { id:'kamenec', name:'Kamenec', km:4, free:true, info:'Sousední obec' },
       { id:'tabor', name:'Tábor (Velké Heraltice)', km:3, free:true, info:'Těsně u Loděnice' },
       { id:'jezdkovice', name:'Jezdkovice', km:12, info:'U Stěbořic' },
       { id:'sadek', name:'Sádek', km:11, info:'U Velkých Heraltic' },
       { id:'kosetice', name:'Košetice', km:12, info:'U Velkých Heraltic' },
-      { id:'mladecko', name:'Mladecko', km:18, info:'U Litultovic' },
       { id:'jina', name:'Jiná obec (upřesním ve zprávě)', short:'Jiná obec', km:null, info:'Ráda za vámi po domluvě přijedu i jinam' }
     ];
 
     const $ = (id) => document.getElementById(id);
-    const fee = (v) => v.free || v.km === 0 ? 0 : (v.km == null ? null : Math.round(v.km * RATE_PER_KM));
+    const fee = (v) => v.km == null ? null : (v.km <= FREE_KM ? 0 : Math.round(v.km * RATE_PER_KM));
     let currentVillage = 'lodenice';
 
     /* =====================================================================
@@ -395,6 +393,11 @@
       const time = $('fTime').value;
       const service = $('fService').value;
       const persons = $('fPersons').value;
+      const gift = service === 'Dárkový poukaz';
+      $('fGiftWrap').hidden = !gift;
+      $('fExtras').hidden = gift;
+      const extras = gift ? [] : [...document.querySelectorAll('#fExtras input:checked')].map(x => x.value);
+      const amount = Math.max(0, parseInt($('fGift').value, 10) || 0);
       const v = VILLAGES.find(x => x.id === currentVillage) || VILLAGES[0];
       const f = fee(v);
 
@@ -404,17 +407,26 @@
       else if (f == null) { bonus.className = 'bonus neutral'; bonus.textContent = 'Cenu dopravy domluvíme'; }
       else { bonus.className = 'bonus neutral'; bonus.textContent = `Doprava ${String(v.km).replace('.', ',')} km, celkem ${f} Kč (${RATE_PER_KM} Kč/km)`; }
 
+      if (!gift && $('fPersons').selectedIndex > 0) bonus.textContent += ' · Druhá osoba ve stejné domácnosti: sleva 100 Kč';
+
       const when = dateLabel === 'dle domluvy' ? 'dle domluvy' : `${dateLabel}${time ? ' v ' + time : ''}`;
-      const msg = `Dobrý den, paní Seiplová, ráda/rád bych se objednal/a na: ${service}. Termín: ${when}. Obec: ${v.name}. Počet osob: ${persons}. Děkuji!`;
+      const extraTxt = extras.length ? ` Příplatky: ${extras.join(', ')}.` : '';
+      const msg = gift
+        ? `Dobrý den, paní Seiplová, mám zájem o dárkový poukaz na částku ${amount} Kč. Obec: ${v.name}. Děkuji!`
+        : `Dobrý den, paní Seiplová, ráda/rád bych se objednal/a na: ${service}.${extraTxt} Termín: ${when}. Obec: ${v.name}. Počet osob: ${persons}. Děkuji!`;
       $('msgPreview').textContent = msg;
       $('waSend').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
       // SMS: kratší znění (čeština s diakritikou má 70 znaků na SMS, delší text se pošle jako víc SMS)
       const svc = service.split(' (')[0];
-      const smsMsg = `Objednávka: ${svc}, ${when}, ${v.name}, ${persons}. Děkuji.`;
+      const smsMsg = gift
+        ? `Darkovy poukaz ${amount} Kc, ${v.name}. Dekuji.`
+        : `Objednávka: ${svc}${extras.length ? ' + ' + extras.map(x => x.split(' (')[0]).join(', ') : ''}, ${when}, ${v.name}, ${persons}. Děkuji.`;
       const plain = smsMsg.normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // SMS bez diakritiky = 160 znaků na SMS
       $('smsSend').href = `sms:+${WA}?&body=${encodeURIComponent(plain)}`;
     }
     ['fTime', 'fService', 'fPersons'].forEach(id => $(id).addEventListener('change', updateMessage));
+    $('fGift').addEventListener('input', updateMessage);
+    document.querySelectorAll('#fExtras input').forEach(x => x.addEventListener('change', updateMessage));
 
     /* =====================================================================
        START

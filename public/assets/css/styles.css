@@ -872,3 +872,20 @@ svg text { text-rendering: geometricPrecision; }
 .quiz-offscreen { position: fixed; left: -9999px; top: 0; }
 @media (max-width: 520px) { .quiz-tabs { flex-wrap: nowrap; } .quiz-tab { padding: 0 10px; font-size: .95rem; } }
 .quiz-status { font-weight: 600; color: var(--plum-deep); }
+
+/* Příplatky a výhody, dárkový poukaz (ceník) */
+.extras-title { font-family: var(--serif); text-align: center; font-size: clamp(1.4rem, 2.2vw, 1.65rem); color: var(--plum-deep); margin: 36px 0 12px; }
+.extras { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; gap: 10px; }
+@media (min-width: 720px) { .extras { grid-template-columns: 1fr 1fr; } }
+.extras li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+.extras li span { color: var(--ink); }
+.extras li b { color: var(--plum-deep); white-space: nowrap; }
+.extras li b.minus { color: var(--plum); }
+.gift { max-width: 1000px; margin: 14px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-radius: 18px; background: var(--blush); }
+.gift b { display: block; font-family: var(--serif); font-size: 1.25rem; color: var(--plum-deep); }
+.gift span { color: var(--ink-soft); }
+.extras-pick { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
+.extras-pick legend { font-weight: 700; font-size: .95rem; color: var(--plum-deep); margin-bottom: 8px; padding: 0; }
+.extras-pick label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.extras-pick input { width: 20px; height: 20px; flex: none; accent-color: var(--plum); }
+.extras-pick[hidden], #fGiftWrap[hidden] { display: none; }
