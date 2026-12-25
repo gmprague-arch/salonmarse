@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#5E3A43">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <main class="container legal">
     <p><a class="legal-back" href="index.html">← Zpět na web</a></p>
     <h1 class="h2">Ochrana osobních údajů</h1>
-    <p class="lead">Platné od 12. 12. 2026. Stručně a srozumitelně: web si o vás nic neukládá, údaje zpracovávám jen pro domluvu a provedení pedikúry.</p>
+    <p class="lead">Platné od 25. 12. 2026. Stručně a srozumitelně: návštěvnost měřím jen s vaším souhlasem a údaje klientů zpracovávám pro domluvu a provedení pedikúry.</p>
 
     <h2>Kdo údaje zpracovává (správce)</h2>
     <p>Marcela Seiplová, Loděnice 88, 747 74 Holasovice<br>
@@ -28,12 +28,16 @@
 
     <h2>Co dělá tento web</h2>
     <ul>
-      <li><strong>Nepoužívá cookies</strong> ani jiné ukládání dat do vašeho zařízení a <strong>neměří návštěvnost</strong>. Proto nevidíte žádnou cookie lištu.</li>
+      <li>Návštěvnost měří službou Google Analytics, a to <strong>jen když ji povolíte</strong>. Bez souhlasu se neukládají žádné měřicí cookies.</li>
       <li>Písma a obrázky se načítají přímo z tohoto webu, ne z cizích serverů.</li>
       <li>Rezervační formulář <strong>nic neodesílá na server</strong>. Jen sestaví text zprávy, kterou sami odešlete přes WhatsApp, nebo mi zavoláte.</li>
     </ul>
 
     <p>Volné termíny se na úvodní stránce načítají přes službu Cloudflare (Cloudflare, Inc., USA). Ta přitom technicky zpracuje vaši IP adresu. Do webu se posílají jen obsazené časy, žádné údaje o klientech.</p>
+
+    <h2>Měření návštěvnosti a cookies</h2>
+    <p>Pokud v liště kliknete na „Povolit“, web začne používat Google Analytics 4 (Google Ireland Limited). Služba uloží do vašeho zařízení cookies <strong>_ga</strong> a <strong>_ga_…</strong> (platnost nejvýše 2 roky) a zpracuje údaje o návštěvě: které stránky jste si prohlédli, odkud jste přišli, typ zařízení a přibližné místo. Údaje mohou být zpracovány i v USA (Google LLC). Reklamní funkce mám vypnuté.</p>
+    <p>Základem je váš souhlas. Kdykoli ho můžete změnit nebo odvolat odkazem „Nastavení cookies“ na konci stránky. Vaši volbu si web pamatuje ve vašem prohlížeči.</p>
 
     <h2>Jaké údaje o klientech zpracovávám</h2>
     <ul>
@@ -49,14 +53,15 @@
       <li><strong>WhatsApp</strong> (Meta Platforms Ireland Limited), pokud mi přes něj napíšete. Řídí se jeho vlastními podmínkami.</li>
       <li><strong>Mobilní operátor</strong>, pokud mi pošlete SMS, a <strong>e-mailová služba</strong> (Seznam.cz), pokud mi napíšete e-mail.</li>
       <li><strong>Google Kalendář</strong>, ve kterém si zapisuji domluvené termíny.</li>
-      <li>Nikomu dalšímu. Údaje neprodávám a nepoužívám je k reklamě.</li>
+      <li>Nikomu dalšímu. Údaje neprodávám a nepoužívám je k reklamě. Měření návštěvnosti popisuji výše.</li>
     </ul>
 
     <h2>Vaše práva</h2>
     <p>Můžete požádat o přístup ke svým údajům, jejich opravu, výmaz nebo omezení zpracování. Můžete vznést námitku nebo odvolat souhlas. Stačí napsat na výše uvedený kontakt (telefon, SMS, WhatsApp, e-mail). Pokud si myslíte, že s údaji nakládám nesprávně, můžete podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://uoou.gov.cz" rel="noopener noreferrer">uoou.gov.cz</a>).</p>
 
     <h2>Hosting webu</h2>
-    <p>Web je umístěn na službě GitHub Pages (GitHub, Inc., USA). Poskytovatel může z technických důvodů krátce uchovávat IP adresu návštěvníka v provozních záznamech, a to kvůli zabezpečení a provozu webu. Doménu <strong>salonmarse.cz</strong> spravuje registrátor FORPSI (INTERNET CZ, a.s.). Další informace o službách pro zákazníky najdete také v <a href="podminky.html">Podmínkách služeb</a>.</p>
+    <p>Web je umístěn na službě GitHub Pages (GitHub, Inc., USA). Poskytovatel může z technických důvodů krátce uchovávat IP adresu návštěvníka v provozních záznamech, a to kvůli zabezpečení a provozu webu. Doménu <strong>salonmarse.cz</strong> spravuje registrátor WEDOS (WEDOS Internet, a.s.). Další informace o službách pro zákazníky najdete také v <a href="podminky.html">Podmínkách služeb</a>.</p>
   </main>
+  <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

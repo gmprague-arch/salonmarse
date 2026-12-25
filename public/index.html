@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src 'self'; connect-src 'self' https://salonmarse-kalendar.salonmarse.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; frame-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://salonmarse-kalendar.salonmarse.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
@@ -691,5 +691,6 @@
   </div>
 
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>
