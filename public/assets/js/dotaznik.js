@@ -1,7 +1,7 @@
 /* Dotazník pro Marcelu (dotaznik.html).
    Otázky jsou v poli SETS níže: úprava textu = úprava tady.
    Odpovědi se ukládají jen v prohlížeči (localStorage). Tlačítko Odeslat je pošle přes Web3Forms
-   na e-mail gmprague@gmail.com (stejný klíč jako minulý dotazník). Klíč je veřejný, jen určuje, kam mail dorazí. */
+   na e-mail správce webu (stejný klíč jako minulý dotazník). Klíč je veřejný, jen určuje, kam mail dorazí. */
 (function () {
   'use strict';
 
